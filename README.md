@@ -13,6 +13,14 @@ De mână, după ce termini o carte sau scrii o recenzie. (Până pe 27 octombri
 3. `python3 build.py` și `open _site/index.html` ca să verifici pagina.
 4. `git add -A && git commit -m "Goodreads: actualizare" && git push` — GitHub Action-ul (`.github/workflows/pages.yml`) construiește și publică pagina.
 
+### O recenzie nouă sau modificată (fără export)
+
+1. Deschide pagina recenziei (`goodreads.com/review/show/…`) în Chrome, logat, și apasă Cmd+S (*Webpage, HTML Only*). Salveaz-o în `data/` (ex. `data/review_5476404337.html`; `data/review_*.html` e în `.gitignore`).
+2. `python3 import_review.py data/review_5476404337.html` (se pot da mai multe fișiere; `--dry-run` doar arată ce s-ar schimba).
+3. `python3 build.py`, verifică, apoi commit și push ca mai sus.
+
+Citește din pagină cartea, nota, data citirii, rafturile și textul recenziei, în același format ca la importul CSV. O carte existentă își păstrează link-ul, media Goodreads, titlul și coperta; una nouă se adaugă în față, cu coperta descărcată, fără media. Atenție: importul CSV rescrie tot `books.json` din export, deci după o recenzie importată din HTML refă exportul înainte să rulezi `import_csv.py`, altfel revine textul vechi.
+
 Cartea trebuie să fie pe raftul anului (ex. `2026`) ca să apară în secțiunea anului, altfel ajunge la *Alte lecturi*.
 
 Ce nu vine din CSV: media Goodreads (se păstrează cea veche, la cărțile noi lipsește), linkul recenziei (la cărțile noi e pagina cărții) și coperta (se ia de pe pagina cărții de pe Goodreads, sau de pe Open Library după ISBN). Mențiunile `[a:Nume|…]` din recenzii devin simplu numele.

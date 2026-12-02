@@ -4,3 +4,4 @@ __pycache__/
 
 # exportul Goodreads conține și raftul to-read; nu se publică
 data/goodreads_library_export.csv
+data/review_*.html
