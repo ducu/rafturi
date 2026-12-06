@@ -198,6 +198,19 @@
  ],
  "read": [
   {
+   "book_id": "44319759",
+   "title": "Străinul",
+   "author_name": "Albert Camus",
+   "link": "https://www.goodreads.com/review/show/9090027677",
+   "user_rating": "4",
+   "average_rating": "",
+   "user_read_at": "Sun, 29 Nov 2026 00:00:00 +0000",
+   "user_date_added": "Sun, 29 Nov 2026 00:00:00 +0000",
+   "user_shelves": "2026",
+   "user_review": "<i>Străinul</i> lui Camus e un alt fel de <i>Crimă și pedeapsă</i> al lui Dostoievski. Un roman scurt, cu fraze lapidare, scris din perspectiva protagonistului, fără acel înveliș psihologic ce l-a consacrat pe marele autor rus. Camus ne arată aceeași problemă a răului din oameni, însă o face nu prin adaos, ci prin reducere, nu prin exces, ci prin lipsă. <br/><br/>Știu că pe Camus îl interesa mai degrabă problema absurdului, dar eu nu pot să urmăresc povestea unei crime fără să o iau ca pe o problemă morală. Ar fi absurd.<br/><br/>Meursault, protagonistul, asemenea lui Raskolnikov, comite o crimă și este pedepsit. Dar acesta, spre deosebire de Raskolnikov, nu ucide cu premeditare, cu vreun scop, ci fără motiv, într-un mod absurd. Când este întrebat de ce a ucis, spune cu sinceritate că s-a întâmplat din pricina soarelui. Își recunoaște fapta și își așteaptă pedeapsa. <br/><br/>Romanul începe într-un mod cât se poate de dur (de asta l-am evitat până de curând): „Azi s-a prăpădit mama. Sau poate ieri, nu știu.“ În original sună și mai brutal: „Aujourd’hui, maman est morte. Ou peut-être hier, je ne sais pas.“ Meursault nu e câtuși de puțin tulburat de moartea mamei. A doua zi după înmormântare se întâlnește cu Marie, ies la scăldat, apoi la cinema și își petrec noaptea împreună. După vreo zece zile comite crima: împușcă un arab cu care vecinul său Raymond avusese o altercație.<br/><br/>În timpul interogatoriului, judecătorul, arătându-i un crucifix, îi spune în șoaptă: „N-am văzut nicicând un suflet atât de sterp ca al dumitale. Criminalii aduși în fața mea au plâns întotdeauna văzând această întruchipare a durerii.“ (p. 114) După proces, în celulă, preotul se uită în jur și îi spune: „Toate pietrele astea nădușesc suferință, știu. Nu le-am privit niciodată fără strângere de inimă. Dar, în adâncul sufletului, cred că până și cei mai nemernici dintre voi au zărit ivindu-se din bezna lor lăuntrică un chip dumnezeiesc.“ (p. 192) Meursault nu zărește însă nimic, căci e un criminal neobișnuit. <br/><br/>Meursault nu e vreun Raskolnikov. Acesta avea o teorie — ucide, aparent, în folosul omenirii. Conform teoriei, crima comisă de anumiți oameni, considerați „neobișnuiți“, este justificată dacă produce consecințe benefice pentru omenire. Raskolnikov, chinuit de propria conștiință, admite că nu este unul dintre acei oameni „neobișnuiți“. Meursault, însă, nu are o astfel de teorie, nu are niciun scop și nici nu simte remușcări. Chiar dacă numai din acest ultim considerent, el e precum acei oameni „neobișnuiți“.<br/><br/>Problema morală, a răului din oameni, devine evidentă în partea a doua a romanului, în cadrul procesului lui Meursault și al confruntării sale cu preotul. Societatea, prin instituțiile sale fundamentale, justiția și biserica, nu acceptă un om precum Meursault. Procurorul e mai degrabă interesat de faptul că acuzatul nu a plâns la înmormântarea mamei sale decât de crima pe care a comis-o. Despre victimă nu vorbește nimeni nimic. Preotul iese cu ochii plini de lacrimi din celula condamnatului pentru că acesta îl respinsese și nu îi acceptase rugăciunile. Meursault e, într-adevăr, un om neobișnuit. Ăsta e motivul pentru care societatea îl judecă și îl condamnă. Crima a fost un prilej. Asta e atitudinea societății față de un astfel de om neobișnuit. Față de un străin.",
+   "book_medium_image_url": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1552205262l/44319759._SY160_.jpg"
+  },
+  {
    "book_id": "23451433",
    "title": "Cimitirul din Praga",
    "author_name": "Umberto Eco",
@@ -2943,6 +2956,7 @@
  ],
  "years": {
   "2026": [
+   "44319759",
    "23451433",
    "249359179",
    "250507261",
@@ -3103,5 +3117,5 @@
    "33106576"
   ]
  },
- "fetched": "2026-12-02"
+ "fetched": "2026-12-06"
 }

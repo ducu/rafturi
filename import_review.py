@@ -20,6 +20,7 @@ import html
 import json
 import os
 import re
+import subprocess
 import sys
 import urllib.request
 from datetime import datetime, timezone
@@ -95,9 +96,17 @@ def download_cover(b):
     path = os.path.join(COVERS, f'{b["book_id"]}.jpg')
     if os.path.exists(path) or not b['book_medium_image_url']:
         return False
-    req = urllib.request.Request(b['book_medium_image_url'], headers=UA)
-    with urllib.request.urlopen(req, timeout=60) as r:
-        open(path, 'wb').write(r.read())
+    try:
+        req = urllib.request.Request(b['book_medium_image_url'], headers=UA)
+        with urllib.request.urlopen(req, timeout=60) as r:
+            open(path, 'wb').write(r.read())
+    except Exception as e:
+        # Python de pe python.org nu are certificatele instalate: încearcă curl, care folosește cele din sistem
+        print(f'  urllib a eșuat ({e}); încerc curl', file=sys.stderr)
+        r = subprocess.run(['curl', '-fsSL', '-A', UA['User-Agent'], '-o', path, b['book_medium_image_url']])
+        if r.returncode != 0:
+            print(f'  nu am putut descărca coperta pentru {b["title"]}', file=sys.stderr)
+            return False
     return True
 
 
