@@ -155,7 +155,20 @@ def find_quote_ranges(text, para_starts):
         before = text[:outer_s].rstrip()
         return bool(before) and before[-1] in '.!?…'
 
-    ranges = [r for r in ranges if starts_cleanly(r[0]) and opens_cleanly(r[2]) and closes_cleanly(r[1])]
+    def cited(outer_e):
+        # A quote immediately followed by a page citation -- "(p. 114)" -- is a real
+        # quotation however the author's sentence introduces it ("... îi spune: „...“
+        # (p. 114)"): the citation is what marks it as lifted from the book, so it
+        # needn't open a paragraph or follow a full stop.
+        return bool(re.match(r'\s*\(p\.?\s*\d', text[outer_e:]))
+
+    def sentence_like(inner_s, inner_e):
+        # ... but a bare title or term followed by a page range ("Capitolul „Resentimentul
+        # rusesc“ (p.335-350)") is a reference, not a quotation: it must read as a sentence.
+        return text[inner_s:inner_e].rstrip()[-1:] in '.!?…'
+
+    ranges = [r for r in ranges
+              if (starts_cleanly(r[0]) or (cited(r[1]) and sentence_like(r[2], r[3]))) and opens_cleanly(r[2]) and closes_cleanly(r[1])]
     ranges.sort(key=lambda r: r[0])
     filtered = []
     last_end = -1
@@ -253,6 +266,14 @@ def build_review_block(paragraphs):
         out = []
         for fi, t in items:
             letterless = frag_types[fi] == 'comment' and not any(c.isalpha() for c in t)
+            m = re.match(r'(\((?:[^()]*\bp\.?\s*\d[^()]*)\))\s+(\S.*)$', t, re.S)
+            if m and frag_types[fi] == 'comment' and out and frag_types[out[-1][0]] == 'quote':
+                # "(p. 114) După proces, ..." -- the citation belongs to the quote before it,
+                # the rest is the author's next remark
+                prev_fi, prev_t = out[-1]
+                out[-1] = (prev_fi, prev_t + '\x00' + m.group(1))
+                out.append((fi, m.group(2)))
+                continue
             is_citation = (
                 frag_types[fi] == 'comment' and t.strip().startswith('(') and
                 len(t.split()) <= 12 and out and frag_types[out[-1][0]] == 'quote'
