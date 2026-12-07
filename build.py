@@ -9,6 +9,7 @@ import os
 import re
 import shutil
 import sys
+import unicodedata
 from email.utils import parsedate_to_datetime
 
 from review import RO_MONTHS, build_review_block, fmt_date, review_to_paragraphs
@@ -38,11 +39,21 @@ def rating_caption(book, with_note):
     return cap
 
 
-def build_entry(book):
+def slugify(book):
+    """'Sam Harris — Free Will' -> 'sam-harris-free-will' (fără diacritice; subtitlul și seria se taie)."""
+    title = re.split(r'\s*[:(]', clean(book['title']), 1)[0]
+    text = unicodedata.normalize('NFKD', f'{clean(book["author_name"])} {title}')
+    text = ''.join(c for c in text if not unicodedata.combining(c)).lower()
+    slug = re.sub(r'[^a-z0-9]+', '-', text).strip('-')
+    return slug if len(slug) <= 60 else slug[:60].rsplit('-', 1)[0]  # titluri foarte lungi: tăiate la cuvânt
+
+
+def build_entry(book, anchor):
     title, author = clean(book['title']), clean(book['author_name'])
     rating, avg = book['user_rating'] or '0', book['average_rating']
     date = fmt_date(book['user_read_at'])
-    date_html = f'<time class="entry-date">{date}</time>' if date else ''
+    date_html = (f'<a class="entry-anchor" href="#{anchor}"><time class="entry-date">{date}</time></a>'
+                 if date else '')
     cover = f'<img class="entry-cover" src="covers/{book["book_id"]}.jpg" alt="" loading="lazy">'
     meta = f'<div class="entry-meta"><span class="entry-kind">Recenzie</span>{date_html}</div>'
     source = ('<p class="entry-source"><a href="%s" target="_blank" rel="noopener">%s — %s</a></p>'
@@ -54,7 +65,7 @@ def build_entry(book):
         note = f'<p class="entry-note">Medie Goodreads: {avg}</p>'
     else:
         note = ''
-    return (f'<article class="entry entry--review">\n{cover}\n{meta}\n{source}\n{review}\n{note}\n'
+    return (f'<article class="entry entry--review" id="{anchor}">\n{cover}\n{meta}\n{source}\n{review}\n{note}\n'
             f'<div class="clear"></div>\n</article>\n')
 
 
@@ -104,11 +115,26 @@ def main():
     on_year_shelf = {i for ids in data['years'].values() for i in ids}
     other = [b for b in read if b['book_id'] not in on_year_shelf]
 
+    taken = {'currently', OTHER_ID, *by_year}  # id-urile secțiunilor sunt rezervate
+    anchors = {}
+
+    def anchor_for(book):
+        """Ancora stabilă a recenziei: autor-titlu; la ciocniri se adaugă anul citirii, apoi un număr."""
+        if book['book_id'] in anchors:
+            return anchors[book['book_id']]
+        base = slugify(book)
+        for cand in (base, f'{base}-{read_date(book)[:4]}', *(f'{base}-{n}' for n in range(2, 99))):
+            if cand not in taken:
+                break
+        taken.add(cand)
+        anchors[book['book_id']] = cand
+        return cand
+
     sections = []  # (id, label, count, html)
     if currently:
         sections.append(('currently', 'În curs', len(currently), current_grid(currently)))
     for y in sorted(by_year, reverse=True):
-        sections.append((y, y, len(by_year[y]), '\n    '.join(build_entry(b) for b in by_year[y])))
+        sections.append((y, y, len(by_year[y]), '\n    '.join(build_entry(b, anchor_for(b)) for b in by_year[y])))
     if other:
         note = (f'<p class="shelf-note">Cărți de pe raftul „read” fără recenzie și fără raft anual — '
                 f'{len(other)} titluri, de la cele adăugate recent la cele vechi.</p>\n    ')
