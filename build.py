@@ -157,7 +157,8 @@ def main():
         shutil.rmtree(OUT)
     os.makedirs(os.path.join(OUT, 'covers'))
     open(os.path.join(OUT, 'index.html'), 'w', encoding='utf-8').write(page)
-    shutil.copy(os.path.join(ROOT, 'avatar.jpg'), OUT)
+    for f in ('avatar.jpg', 'og.jpg'):
+        shutil.copy(os.path.join(ROOT, f), OUT)
     missing = []
     for b in currently + read:
         src = os.path.join(ROOT, 'covers', f'{b["book_id"]}.jpg')

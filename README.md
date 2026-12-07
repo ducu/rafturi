@@ -32,6 +32,7 @@ Ce nu vine din CSV: media Goodreads (se păstrează cea veche, la cărțile noi 
 - `covers/`: coperțile, descărcate o singură dată.
 - `review.py`: împarte o recenzie în comentariile mele și citatele din carte (logica rafinată în multe runde; citește docstring-urile înainte să schimbi ceva) și pliază recenziile lungi după ~100 de cuvinte.
 - `build.py` + `template.html`: pagina. Designul e în `template.html`.
+- `og.py` → `og.jpg`: cardul de previzualizare (WhatsApp, Facebook etc.), cu ultimele coperți pe un raft. E un fișier făcut local (`python3 og.py`, are nevoie de Pillow și de fonturile macOS) și comis; îl refaci când vrei ca să apară cărțile și cifrele noi. Platformele țin cardul în cache: după o schimbare, repune linkul în [Sharing Debugger](https://developers.facebook.com/tools/debug/).
 
 Secțiuni: *În curs* (raftul `currently-reading`), câte una pe fiecare raft anual, cu cărțile sortate după data citirii, și *Alte lecturi* (cărțile de pe `read` care nu sunt pe niciun raft anual).
 
