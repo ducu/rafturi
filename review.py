@@ -112,11 +112,23 @@ def find_quote_ranges(text, para_starts):
                 ranges.append((s, m.end(), s + 1, m.start()))
 
     # Pass 2: whatever quote-like marks remain uncovered (unresolved „/“ opens or lone
-    # ” closes left over from pass 1, plus plain "..." pairs) are paired sequentially.
-    leftover_positions = [m.start() for m in re.finditer(r'[„“”"]', text) if not covered[m.start()]]
-    for i in range(0, len(leftover_positions) - 1, 2):
-        s, e = leftover_positions[i], leftover_positions[i + 1]
-        ranges.append((s, e + 1, s + 1, e))
+    # ” closes left over from pass 1, plus plain "..." pairs) are paired in order,
+    # tolerating mismatched mark types. „ is always an opener, so a „ inside a "..."
+    # quote nests: "Decembrie e prietenul care-ți spune: „O să fie bine!", deși ..."
+    # is one quote, its inner „..." (closed with a straight ") absorbed into it, rather
+    # than being cut into two quotes at the inner marks. Otherwise marks pair
+    # sequentially: an open mark followed by any mark closes it.
+    stack = []
+    for m in re.finditer(r'[„“”"]', text):
+        pos = m.start()
+        if covered[pos]:
+            continue
+        if m.group() == '„' or not stack:
+            stack.append(pos)
+            continue
+        s = stack.pop()
+        if not stack:
+            ranges.append((s, pos + 1, s + 1, pos))
 
     def closes_cleanly(outer_e):
         # What immediately follows the closing mark, within the SAME paragraph, decides
