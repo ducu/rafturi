@@ -198,6 +198,19 @@
  ],
  "read": [
   {
+   "book_id": "61925568",
+   "title": "Repetiție pentru o lume mai bună",
+   "author_name": "Mihai Radu",
+   "link": "https://www.goodreads.com/review/show/9126529301",
+   "user_rating": "3",
+   "average_rating": "",
+   "user_read_at": "Sun, 13 Dec 2026 00:00:00 +0000",
+   "user_date_added": "Mon, 23 Nov 2026 00:00:00 +0000",
+   "user_shelves": "2026",
+   "user_review": "Repetiție pentru o recenzie mai bună:<br/><br/>\"Decembrie mi s-a părut mereu o minciună a cuiva care nu face nici cel mai mic efort să-și mascheze intențiile. […]<br/><br/>Se puseseră ornamentele peste tot pe străzi, urmau să se aprindă instalațiile de lumină în acea seară, iar beteala, ca o infinită bală întinsă prin oraș, ocolea atât de studiat ofertele magazinelor. Simțeam electricitatea momentului, panica aia care pișca limba ca un aliment alterat și pornirea isterică de a vinde tot, de a vinde lumea cu totul, de a vinde vânzarea lumii și vânzarea vânzării, la infinit. De sărbători, oamenii au o vibrație stranie, ca și cum o voință de care sunt străini îi face să se lovească unii de alții, să se înghesuie, să-și amestece trupurile, ai zice spre slava unui trup mai mare și-a uitării de sine. Ceea ce, totuși, nu ar fi chiar atât de rău.<br/><br/>Decembrie e prietenul care-ți spune:<br/>„O să fie bine, o să vezi!\", deși tu ai în mână niște analize care arată ca dracu'. Știi clar că nu, nu o să fie bine, și știe și el.\"<br/>(p.35-36)",
+   "book_medium_image_url": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1660135633l/61925568._SX98_.jpg"
+  },
+  {
    "book_id": "44319759",
    "title": "Străinul",
    "author_name": "Albert Camus",
@@ -2956,6 +2969,7 @@
  ],
  "years": {
   "2026": [
+   "61925568",
    "44319759",
    "23451433",
    "249359179",
@@ -3117,5 +3131,5 @@
    "33106576"
   ]
  },
- "fetched": "2026-12-07"
+ "fetched": "2026-12-14"
 }
