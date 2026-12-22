@@ -13,7 +13,8 @@ Reading” din Reading Progress), rafturile proprii și textul recenziei, adus l
 mențiunile de autori/cărți devin doar numele).
 
 Cartea existentă (după book_id) își păstrează link-ul, media Goodreads, titlul și coperta; una nouă
-se adaugă în față, cu coperta descărcată în covers/. Ca la import_csv.py, books.json se scrie întreg:
+se adaugă în față, cu coperta descărcată în covers/. Dacă recenzia a fost mutată pe altă ediție (același
+id de recenzie, alt book_id), cartea rămâne la locul ei, cu id-ul și coperta ediției noi. Ca la import_csv.py, books.json se scrie întreg:
 dacă faci după aceea un import CSV dintr-un export mai vechi, recenzia revine la textul din export.
 """
 import html
@@ -110,6 +111,21 @@ def download_cover(b):
     return True
 
 
+def switch_edition(books, rid, new):
+    """Recenzia rid e în books.json sub alt book_id: trece cartea pe ediția nouă. Întoarce id-ul vechi."""
+    bid = new['book_id']
+    everything = books['currently'] + books['read']
+    if any(b['book_id'] == bid for b in everything):
+        return None
+    old = next((b for b in everything if re.search(rf'/review/show/{rid}(?!\d)', b['link'])), None)
+    if not old:
+        return None
+    old_id = old['book_id']
+    old.update(book_id=bid, book_medium_image_url=new['book_medium_image_url'])
+    books['years'] = {y: [bid if i == old_id else i for i in ids] for y, ids in books['years'].items()}
+    return old_id
+
+
 def main(argv):
     dry = '--dry-run' in argv
     files = [a for a in argv if not a.startswith('--')]
@@ -120,6 +136,7 @@ def main(argv):
         new = parse(open(f, encoding='utf-8').read())
         rid = new.pop('review_id')
         bid = new['book_id']
+        old_id = switch_edition(books, rid, new)
         where = next((sec for sec in ('currently', 'read') if any(b['book_id'] == bid for b in books[sec])), None)
         if where:
             old = next(b for b in books[where] if b['book_id'] == bid)
@@ -130,6 +147,10 @@ def main(argv):
             if new['user_read_at']:
                 old['user_read_at'] = new['user_read_at']
             entry, action = old, f'actualizat ({", ".join(changed) or "nimic schimbat"})'
+            if old_id:
+                action += f', ediție schimbată ({old_id} -> {bid})'
+                if not dry and download_cover(entry):
+                    action += ', cu copertă nouă'
         else:
             entry = {'book_id': bid, 'title': new['title'], 'author_name': new['author_name'],
                      'link': f'https://www.goodreads.com/review/show/{rid}', 'user_rating': new['user_rating'],

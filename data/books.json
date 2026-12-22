@@ -302,7 +302,7 @@
    "book_medium_image_url": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1470410062l/31355650._SY160_.jpg"
   },
   {
-   "book_id": "46032932",
+   "book_id": "215357441",
    "title": "Moartea fericită",
    "author_name": "Albert Camus",
    "link": "https://www.goodreads.com/review/show/8450865045?utm_medium=api&utm_source=rss",
@@ -311,8 +311,8 @@
    "user_read_at": "Thu, 19 Mar 2026 00:00:00 +0000",
    "user_date_added": "Fri, 20 Mar 2026 00:37:35 -0700",
    "user_shelves": "2026",
-   "user_review": "Chasing happiness is a dead end.<br/><a href=\"https://claude.ai/share/ff9de94b-cabf-4773-a78a-303131061456\">https://claude.ai/share/ff9de94b-cabf-4773-a78a-303131061456</a>",
-   "book_medium_image_url": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1559063558l/46032932._SX98_.jpg"
+   "user_review": "Chasing happiness is a dead end.<br/>https://claude.ai/share/ff9de94b-cabf-4773-a78a-303131061456",
+   "book_medium_image_url": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1719360162l/215357441._SX98_.jpg"
   },
   {
    "book_id": "1870136",
@@ -2977,7 +2977,7 @@
    "20359902",
    "56895144",
    "31355650",
-   "46032932"
+   "215357441"
   ],
   "2025": [
    "1870136",
@@ -3131,5 +3131,5 @@
    "33106576"
   ]
  },
- "fetched": "2026-12-14"
+ "fetched": "2026-12-22"
 }

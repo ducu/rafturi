@@ -19,7 +19,7 @@ De mână, după ce termini o carte sau scrii o recenzie. (Până pe 27 octombri
 2. `python3 import_review.py data/review_5476404337.html` (se pot da mai multe fișiere; `--dry-run` doar arată ce s-ar schimba).
 3. `python3 build.py`, verifică, apoi commit și push ca mai sus.
 
-Citește din pagină cartea, nota, data citirii, rafturile și textul recenziei, în același format ca la importul CSV. O carte existentă își păstrează link-ul, media Goodreads, titlul și coperta; una nouă se adaugă în față, cu coperta descărcată, fără media. Atenție: importul CSV rescrie tot `books.json` din export, deci după o recenzie importată din HTML refă exportul înainte să rulezi `import_csv.py`, altfel revine textul vechi.
+Citește din pagină cartea, nota, data citirii, rafturile și textul recenziei, în același format ca la importul CSV. O carte existentă își păstrează link-ul, media Goodreads, titlul și coperta; una nouă se adaugă în față, cu coperta descărcată, fără media. Dacă ai mutat recenzia pe altă ediție (de exemplu pentru altă copertă), cartea rămâne la locul ei și ia id-ul și coperta ediției noi. Atenție: importul CSV rescrie tot `books.json` din export, deci după o recenzie importată din HTML refă exportul înainte să rulezi `import_csv.py`, altfel revine textul vechi.
 
 Cartea trebuie să fie pe raftul anului (ex. `2026`) ca să apară în secțiunea anului, altfel ajunge la *Alte lecturi*.
 
